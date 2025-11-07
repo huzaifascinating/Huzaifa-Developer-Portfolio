@@ -1,0 +1,96 @@
+// @flow strict
+
+import { experiences } from "@/utils/data/experience";
+import Image from "next/image";
+import { BsPersonWorkspace } from "react-icons/bs";
+import experience from "../../../assets/lottie/code.json";
+import AnimationLottie from "../../helper/animation-lottie";
+import GlowCard from "../../helper/glow-card";
+
+function Experience() {
+  return (
+    <div
+      id="experience"
+      className="relative z-50 border-t my-12 lg:my-24 border-[#25213b]"
+    >
+      {/* Background */}
+      <Image
+        src="/section.svg"
+        alt="Hero"
+        width={1572}
+        height={795}
+        className="absolute top-0 -z-10"
+      />
+
+      {/* Section Title */}
+      <div className="flex justify-center my-5 lg:py-8">
+        <div className="flex items-center">
+          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
+          <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md">
+            Experiences
+          </span>
+          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
+        </div>
+      </div>
+
+      <div className="py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
+          {/* Left Side - Animation */}
+          <div className="flex justify-center items-start">
+            <div className="w-full h-full">
+              <AnimationLottie animationPath={experience} />
+            </div>
+          </div>
+
+          {/* Right Side - Experience Timeline */}
+          <div className="relative pl-10">
+            {/* Vertical line (flow) */}
+            <div className="absolute -left-12 top-0 bottom-0 w-[3px] bg-gradient-to-b from-pink-500 via-purple-500 to-violet-700 rounded-full"></div>
+
+            <div className="flex flex-col gap-10 relative">
+              {experiences.map((exp, index) => (
+                <div key={exp.id} className="relative">
+                  {/* Timeline dot */}
+                  <div className="absolute -left-24 top-16 z-10 w-5 h-5 rounded-full bg-gradient-to-r from-pink-400 to-purple-600 shadow-[0_0_12px_rgba(236,72,153,0.8)] border border-[#1a1443]" />
+
+                  {/* Card */}
+                  <GlowCard identifier={`experience-${exp.id}`}>
+                    <div className="p-4 relative">
+                      <Image
+                        src="/blur-23.svg"
+                        alt="Hero"
+                        width={1080}
+                        height={200}
+                        className="absolute bottom-0 opacity-80"
+                      />
+                      <div className="flex justify-center">
+                        <p className="text-xs sm:text-sm text-pink-500">
+                          {exp.duration}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-x-8 px-3 py-5">
+                        <div className="text-pink-500 transition-all duration-300 hover:scale-125">
+                          <BsPersonWorkspace size={36} />
+                        </div>
+                        <div>
+                          <p className="text-base sm:text-xl mb-2 font-medium uppercase">
+                            {exp.title}
+                          </p>
+                          <p className="text-sm sm:text-base text-gray-300">
+                            {exp.company}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </GlowCard>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Experience;
